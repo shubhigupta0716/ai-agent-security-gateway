@@ -108,3 +108,6 @@ people make mistakes, so the report also shows how often a human was asked.
 | `agentsec/server.py`, `web/` | The dashboard: Flask server and front end |
 | `docs/ROADMAP.md` | What to build next, and interview questions |
 | `docs/REPORT_TEMPLATE.md` | Penetration test report to fill in |
+![Attack lab: the same attack with and without the gateway](docs/attack-lab.png)
+
+![Scripted worst-case benchmark](docs/benchmark.png)
