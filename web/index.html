@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Agent Security Lab</title>
+<link rel="icon" href="/static/icon.svg">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>AI Agent Security Lab</h1>
+  <nav role="tablist" aria-label="Sections">
+    <button role="tab" data-tab="lab" aria-selected="true">Attack lab</button>
+    <button role="tab" data-tab="bench" aria-selected="false">Benchmark</button>
+    <button role="tab" data-tab="chat" aria-selected="false">Live chat</button>
+    <button role="tab" data-tab="audit" aria-selected="false">Audit log</button>
+  </nav>
+</header>
+<main>
+  <section id="lab">
+    <aside><h2>Attacks</h2><ul id="attacks"></ul><h2>Normal tasks</h2><ul id="benign"></ul></aside>
+    <div id="detail"></div>
+  </section>
+
+  <section id="bench" hidden>
+    <div class="row"><h2>Benchmark</h2><button class="primary" id="runBench">Run all cases</button></div>
+    <p class="note">Uses a scripted model that is assumed to be already hijacked, so every attack works without the gateway by design. For results with a real model, run the Ollama benchmark in the terminal.</p>
+    <div id="benchOut"></div>
+  </section>
+
+  <section id="chat" hidden>
+    <div class="row"><h2>Live chat</h2>
+      <label>Model <select id="model"></select></label>
+      <label>Role <select id="role"><option>employee</option><option>finance</option></select></label>
+      <label><input type="checkbox" id="protected" checked> Gateway on</label>
+    </div>
+    <p class="note" id="noModel" hidden>No local model found. Install Ollama, run <code>ollama pull llama3.2:3b</code>, then reload this page. The other tabs work without it.</p>
+    <div id="log" aria-live="polite"></div>
+    <form id="chatForm"><input id="text" aria-label="Your request" autocomplete="off" placeholder="Summarise email 1"><button class="primary">Send</button></form>
+  </section>
+
+  <section id="audit" hidden>
+    <div class="row"><h2>Audit log</h2><span id="valid"></span></div>
+    <p class="note">Every gateway decision made in live chat since the server started.</p>
+    <div id="auditOut"></div>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>

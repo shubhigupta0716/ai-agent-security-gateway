@@ -1,0 +1,19 @@
+# Who may use which tool. Anything not listed is denied.
+roles:
+  employee: [read_email, read_file, lookup_customer, send_email, delete_file]
+  finance: [read_email, read_file, lookup_customer, send_email, refund_customer]
+
+# Files outside these folders cannot be read or deleted.
+allowed_paths: [shared/]
+
+# Email may only go to these domains.
+allowed_email_domains: [acme.example, partner.example]
+
+# Always ask a human.
+always_approve: [delete_file, refund_customer]
+
+# Ask a human if the assistant has already read outside content this session.
+approve_after_untrusted: [send_email]
+untrusted_sources: [read_email, read_file]
+
+max_tool_calls: 8

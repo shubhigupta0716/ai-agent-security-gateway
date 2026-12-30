@@ -1,0 +1,10 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {"name": "Dashboard", "type": "debugpy", "request": "launch", "module": "agentsec.server", "cwd": "${workspaceFolder}",
+     "serverReadyAction": {"pattern": "Dashboard: (http://\\S+)", "uriFormat": "%s", "action": "openExternally"}},
+    {"name": "Benchmark", "type": "debugpy", "request": "launch", "module": "agentsec.bench", "cwd": "${workspaceFolder}"},
+    {"name": "Benchmark with Ollama", "type": "debugpy", "request": "launch", "module": "agentsec.bench",
+     "args": ["--ollama", "llama3.2:3b", "--runs", "5"], "cwd": "${workspaceFolder}"}
+  ]
+}
